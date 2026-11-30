@@ -1,0 +1,11 @@
+from fastapi import APIRouter
+from app.services.sql_service import process_query
+from app.models.request_models import QueryRequest
+
+router = APIRouter()
+
+@router.post("/query")
+async def query_db(payload: QueryRequest):
+    return await process_query(payload.user_query)
+
+
