@@ -15,7 +15,7 @@ def clean_sql(response: str):
     return response.strip()
 
 
-async def process_query(user_query):
+async def process_query(user_query, limit: int = 50):
     schema = get_schema()
 
     prompt = build_prompt(user_query, schema)
