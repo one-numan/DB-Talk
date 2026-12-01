@@ -18,7 +18,7 @@ def clean_sql(response: str):
 async def process_query(user_query, limit: int = 50):
     schema = get_schema()
 
-    prompt = build_prompt(user_query, schema)
+    prompt = build_prompt(user_query, schema,limit)
 
     raw_output = generate_sql(prompt)
     sql_query = clean_sql(raw_output)
