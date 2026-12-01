@@ -1,6 +1,9 @@
 from pydantic import BaseModel, ConfigDict , Field
 
 class QueryRequest(BaseModel):
+    """
+    A request to convert a natural-language question into a SQL query.
+    """
     
     model_config = ConfigDict(
         str_strip_whitespace=True,# Model Level Setting to strip whitespace from all string fields
