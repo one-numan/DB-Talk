@@ -6,6 +6,9 @@ router = APIRouter()
 
 @router.post("/query")
 async def query_db(payload: QueryRequest):
-    return await process_query(payload.user_query)
+    """
+    Endpoint to process a natural-language question and convert it into a SQL query.
+    """
+    return await process_query(payload.user_query, limit=payload.limit)
 
 
