@@ -47,7 +47,7 @@ async def process_query(user_query, limit: int = 50):
 
     try:
         cursor.execute(sql_query)
-        rows = cursor.fetchall()
+        rows = cursor.fetchmany(limit) # Fetch only Limited Rows
 
         return {
             "sql": sql_query,
@@ -59,6 +59,10 @@ async def process_query(user_query, limit: int = 50):
             "error": str(e),
             "sql": sql_query
         }
+    finally:
+        cursor.close()
+        conn.close()
+        
 def validate_sql(sql: str):
     forbidden = ["DROP", "DELETE", "UPDATE", "ALTER", "TRUNCATE"]
 
